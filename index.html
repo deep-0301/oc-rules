@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATU Local 279 — Rules Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">279</div>
+          <div class="logo-text">
+            <span class="logo-title">ATU Local 279</span>
+            <span class="logo-sub">Rules Assistant</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-topic="general">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          General Rules
+        </button>
+        <button class="nav-btn" data-topic="spare">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          Spare Rules
+        </button>
+        <button class="nav-btn" data-topic="wages">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          Wages & Benefits
+        </button>
+        <button class="nav-btn" data-topic="scheduling">
+          <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+          Scheduling
+        </button>
+        <button class="nav-btn" data-topic="discipline">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          Discipline
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-key-section">
+          <label for="api-key">Anthropic API Key</label>
+          <div class="api-key-input-wrap">
+            <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off" />
+            <button id="toggle-key" title="Show/Hide key">
+              <svg id="eye-icon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </button>
+          </div>
+          <p class="api-hint">Get a free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+          <button id="save-key-btn">Save Key</button>
+          <div id="key-status"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <h1 id="chat-title">General Rules</h1>
+          <p id="chat-subtitle">Ask anything about ATU Local 279 collective agreement</p>
+        </div>
+        <button id="clear-btn" title="Clear conversation">
+          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Clear
+        </button>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="welcome-card">
+          <div class="welcome-icon">279</div>
+          <h2>ATU Local 279 Rules Assistant</h2>
+          <p>Ask me anything about the collective agreement — general rules, spare board rules, wages, scheduling, discipline, and more.</p>
+          <div class="quick-prompts">
+            <button class="quick-btn" data-prompt="What are the spare board rules?">Spare board rules</button>
+            <button class="quick-btn" data-prompt="How does the call-in process work for spare operators?">Call-in process</button>
+            <button class="quick-btn" data-prompt="What are the current wage rates and increases?">Wage rates</button>
+            <button class="quick-btn" data-prompt="What are the rules around overtime?">Overtime rules</button>
+            <button class="quick-btn" data-prompt="How does discipline and grievance procedure work?">Grievance procedure</button>
+            <button class="quick-btn" data-prompt="What are the vacation entitlements?">Vacation entitlements</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrap">
+          <textarea
+            id="user-input"
+            placeholder="Ask about ATU Local 279 rules, spare rules, wages, scheduling..."
+            rows="1"
+          ></textarea>
+          <button id="send-btn" disabled>
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+        <p class="input-hint">ATU Local 279 — Ottawa, OC Transpo • Powered by Claude AI</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
