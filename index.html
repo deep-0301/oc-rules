@@ -45,17 +45,11 @@
       </nav>
 
       <div class="sidebar-footer">
-        <div class="api-key-section">
-          <label for="api-key">Anthropic API Key</label>
-          <div class="api-key-input-wrap">
-            <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off" />
-            <button id="toggle-key" title="Show/Hide key">
-              <svg id="eye-icon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-            </button>
-          </div>
-          <p class="api-hint">Get a free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
-          <button id="save-key-btn">Save Key</button>
-          <div id="key-status"></div>
+        <div class="contact-box">
+          <p class="contact-label">ATU Local 279</p>
+          <a href="tel:6137383177" class="contact-phone">613-738-3177</a>
+          <a href="https://atu279.com" target="_blank" class="contact-web">atu279.com</a>
+          <p class="contact-note">No login required — answers come from the built-in knowledge base.</p>
         </div>
       </div>
     </aside>
@@ -77,14 +71,16 @@
         <div class="welcome-card">
           <div class="welcome-icon">279</div>
           <h2>ATU Local 279 Rules Assistant</h2>
-          <p>Ask me anything about the collective agreement — general rules, spare board rules, wages, scheduling, discipline, and more.</p>
+          <p>Ask me anything about the collective agreement — general rules, spare board, wages, scheduling, discipline, and more. <strong>No login required.</strong></p>
           <div class="quick-prompts">
             <button class="quick-btn" data-prompt="What are the spare board rules?">Spare board rules</button>
-            <button class="quick-btn" data-prompt="How does the call-in process work for spare operators?">Call-in process</button>
-            <button class="quick-btn" data-prompt="What are the current wage rates and increases?">Wage rates</button>
-            <button class="quick-btn" data-prompt="What are the rules around overtime?">Overtime rules</button>
-            <button class="quick-btn" data-prompt="How does discipline and grievance procedure work?">Grievance procedure</button>
-            <button class="quick-btn" data-prompt="What are the vacation entitlements?">Vacation entitlements</button>
+            <button class="quick-btn" data-prompt="How does the call-in order work for spare operators?">Call-in order</button>
+            <button class="quick-btn" data-prompt="What are the wage increases in the new contract?">Wage increases</button>
+            <button class="quick-btn" data-prompt="How does overtime work?">Overtime rules</button>
+            <button class="quick-btn" data-prompt="How does the grievance procedure work?">Grievance procedure</button>
+            <button class="quick-btn" data-prompt="What are my vacation entitlements?">Vacation entitlements</button>
+            <button class="quick-btn" data-prompt="How does the run pick work?">Run pick / bid</button>
+            <button class="quick-btn" data-prompt="What happens if I am being disciplined?">Discipline process</button>
           </div>
         </div>
       </div>
@@ -93,14 +89,14 @@
         <div class="input-wrap">
           <textarea
             id="user-input"
-            placeholder="Ask about ATU Local 279 rules, spare rules, wages, scheduling..."
+            placeholder="Ask about spare board, wages, scheduling, grievance, overtime..."
             rows="1"
           ></textarea>
           <button id="send-btn" disabled>
             <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
         </div>
-        <p class="input-hint">ATU Local 279 — Ottawa, OC Transpo • Powered by Claude AI</p>
+        <p class="input-hint">ATU Local 279 — Ottawa, OC Transpo &nbsp;•&nbsp; Built-in knowledge base, no API key needed</p>
       </div>
     </main>
   </div>
